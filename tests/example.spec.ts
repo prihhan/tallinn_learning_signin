@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.only('authorization error popup verification', async ({ page }) => {
+test('authorization error popup verification', async ({ page }) => {
   await page.goto('https://fe-delivery.tallinn-learning.ee/signin');
   await page.getByTestId('username-input').fill('AAA');
   await page.getByTestId('password-input').fill('12345678');
