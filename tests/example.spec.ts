@@ -1,15 +1,19 @@
 import { test, expect } from '@playwright/test';
+import {faker} from "@faker-js/faker/locale/ar";
 
 test('authorization error popup verification', async ({ page }) => {
-  await page.goto('https://fe-delivery.tallinn-learning.ee/signin');
-  await page.getByTestId('username-input').fill('AAA');
-  await page.getByTestId('password-input').fill('12345678');
-  await page.getByTestId('signIn-button').click();
-  await expect(page.getByTestId('authorizationError-popup-close-button')).toBeVisible()
+    const randomUsername = faker.internet.username();
+    const randomPassword = faker.internet.password();
+
+    await page.goto(process.env.APP_URL);
+    await page.getByTestId('username-input').fill(randomUsername);
+    await page.getByTestId('password-input').fill(randomPassword);
+    await page.getByTestId('signIn-button').click();
+    await expect(page.getByTestId('authorizationError-popup-close-button')).toBeVisible()
 });
 
 test('Error message in case of chars are not enough', async ({ page }) => {
-    await page.goto('https://fe-delivery.tallinn-learning.ee/signin');
+    await page.goto(process.env.APP_URL);
     await page.getByTestId('username-input').fill('AAA');
     await page.getByTestId('password-input').fill('1234567');
 
@@ -20,11 +24,11 @@ test('Error message in case of chars are not enough', async ({ page }) => {
 
 
 test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+    await page.goto('https://playwright.dev/');
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+    // Click the get started link.
+    await page.getByRole('link', { name: 'Get started' }).click();
 
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+    // Expects page to have a heading with the name of Installation.
+    await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
 });
