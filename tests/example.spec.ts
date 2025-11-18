@@ -22,7 +22,7 @@ test('Error message in case of chars are not enough', async ({ page }) => {
 });
 
 
-
+// extra test
 test('get started link', async ({ page }) => {
     await page.goto('https://playwright.dev/');
 
