@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
 import {faker} from "@faker-js/faker/locale/ar";
 
-test('authorization error popup verification', async ({ page }) => {
+test.only('authorization error popup verification', async ({ page }) => {
     const randomUsername = faker.internet.username();
     const randomPassword = faker.internet.password();
 
     await page.goto(process.env.APP_URL);
+    console.log("ENV APP_URL:", process.env.APP_URL);
     await page.getByTestId('username-input').fill(randomUsername);
     await page.getByTestId('password-input').fill(randomPassword);
     await page.getByTestId('signIn-button').click();
