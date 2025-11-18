@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import {faker} from "@faker-js/faker/locale/ar";
 
-test.only('authorization error popup verification', async ({ page }) => {
+test('authorization error popup verification', async ({ page }) => {
     const randomUsername = faker.internet.username();
     const randomPassword = faker.internet.password();
 
